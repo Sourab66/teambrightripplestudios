@@ -1,0 +1,455 @@
+/* Use Inter for a clean, mobile-optimized UI (keeps existing `font-poppins` class names working)
+  Imported from Google Fonts so it loads quickly in most browsers. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --black-gradient: linear-gradient(
+    144.39deg,
+    #ffffff -278.56%,
+    #6d6d6d -78.47%,
+    #11101d 91.61%
+  );
+  --card-shadow: 0px 20px 100px -10px rgba(66, 71, 91, 0.1);
+  /* base type scale */
+  --base-font-size: 15px;
+  --base-line-height: 1.5;
+}
+
+html {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: var(--base-font-size);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* slightly smaller root font-size on narrow screens to match compact mobile rhythm */
+@media (max-width: 640px) {
+  html { font-size: 14px; }
+}
+
+/* Ensure in-page anchors and scroll-to sections account for the fixed nav height */
+/* Keep a page-level scroll padding to help most in-page anchors, but
+  prefer dedicated spacer anchors inserted before each section. */
+html { scroll-padding-top: 24px; }
+
+/* A slim, invisible spacer that sits before each section. The nav will
+  target these anchors so we don't need to increase section padding. */
+.nav-spacer {
+  height: 84px; /* should match nav visual height + tiny gap; tweakable */
+  width: 1px;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* Larger, more spacious nav on wider screens to match reference visuals */
+@media (min-width: 1024px) {
+  .floating-nav {
+    padding: 10px 20px;
+    width: calc(100% - 120px);
+    max-width: 1200px;
+  }
+  .floating-nav li a,
+  .floating-nav .nav-item {
+    font-size: 15px;
+    padding: 8px 12px;
+  }
+  .nav-active-pill {
+    height: 40px;
+  }
+  .nav-cta {
+    padding: 8px 18px;
+    font-size: 14px;
+  }
+  /* increase spacer so anchors land nicely below taller nav */
+  .nav-spacer { height: 100px; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .floating-nav { padding: 8px 16px; }
+  .floating-nav li a,
+  .floating-nav .nav-item { font-size: 14px; padding: 7px 10px; }
+  .nav-spacer { height: 92px; }
+}
+
+  /* Testimonials card reveal animation */
+  .testimonial-card {
+    transform: translateY(18px) scale(0.99);
+    opacity: 0;
+    transition: transform 420ms cubic-bezier(.2,.9,.2,1), opacity 420ms ease;
+  }
+  .testimonial-card.is-visible {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  .testimonial-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(2,8,10,0.6);
+  }
+
+  /* Vertical marquee for testimonials (taller to show more rows) */
+  .marquee { overflow: hidden; max-height: 420px; }
+  .marquee-track {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: marquee-vertical 28s linear infinite;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+
+  @keyframes marquee-vertical {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
+
+  /* Make cards narrower in marquee so multiple rows feel right */
+  .marquee .testimonial-card { max-width: 720px; margin: 0 auto; }
+  .marquee .testimonial-card:nth-child(odd) { transform: translateX(-8%); }
+
+  /* Two-column opposite-direction marquee */
+  .marquee-col { overflow: hidden; max-height: 420px; }
+  .marquee-track-up, .marquee-track-down { display: flex; flex-direction: column; gap: 10px; }
+  .marquee-track-up { animation: marquee-up 24s linear infinite; }
+  .marquee-track-down { animation: marquee-down 24s linear infinite; }
+  .marquee-col:hover .marquee-track-up,
+  .marquee-col:hover .marquee-track-down { animation-play-state: paused; }
+
+  @keyframes marquee-up {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
+  @keyframes marquee-down {
+    0% { transform: translateY(-50%); }
+    100% { transform: translateY(0); }
+  }
+
+  /* Slight spacing inside cards to avoid overlap when scrolling */
+  .marquee-col .testimonial-card { margin: 0 12px; min-height: 90px; }
+
+  /* Mobile marquee: short track, pause on hover/touch */
+  .marquee-mobile { overflow: hidden; max-height: 360px; }
+  .marquee-track-mobile { display:flex; flex-direction: column; gap: 10px; animation: marquee-mobile 20s linear infinite; }
+  .marquee-mobile:hover .marquee-track-mobile, .marquee-mobile:active .marquee-track-mobile { animation-play-state: paused; }
+  @keyframes marquee-mobile { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+  .marquee-mobile .testimonial-card { min-height: 90px; }
+
+* {
+  scroll-behavior: smooth;
+}
+
+.text-gradient {
+  background: radial-gradient(
+    64.18% 64.18% at 71.16% 35.69%,
+    #eafcf0 0.89%,
+    #d1f7df 17.23%,
+    #b7efc8 42.04%,
+    #97e7a8 55.12%,
+    #6edb82 71.54%,
+    #2ebb4f 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.text-gradient-yellow {
+  background-image: linear-gradient(45deg, #fbbf24, #f87171);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-green-gradient {
+  background: linear-gradient(
+    157.81deg,
+    #eafcf0 -43.27%,
+    #d1f7df -21.24%,
+    #b7efc8 12.19%,
+    #97e7a8 29.82%,
+    #6edb82 51.94%,
+    #2ebb4f 90.29%
+  );
+}
+
+.bg-black-gradient {
+  background: linear-gradient(
+    144.39deg,
+    #ffffff -278.56%,
+    #6d6d6d -78.47%,
+    #11101d 91.61%
+  );
+}
+
+.bg-black-gradient-2 {
+  background: linear-gradient(
+    -168.39deg,
+    #ffffff -278.56%,
+    #6d6d6d -78.47%,
+    #11101d 91.61%
+  );
+}
+
+.bg-gray-gradient {
+  background: linear-gradient(
+    153.47deg,
+    rgba(255, 255, 255, 0) -341.94%,
+    #14101d 95.11%
+  );
+}
+
+.bg-discount-gradient {
+  background: linear-gradient(125.17deg, #272727 0%, #11101d 100%);
+}
+
+.box-shadow {
+  box-shadow: 0px 20px 100px -10px rgba(66, 71, 91, 0.1);
+}
+
+.sidebar {
+  -webkit-animation: slide-top 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  animation: slide-top 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@-webkit-keyframes slide-top {
+  0% {
+    -webkit-transform: translateY(100px);
+    transform: translateY(100px);
+  }
+  100% {
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-top {
+  0% {
+    -webkit-transform: translateY(100px);
+    transform: translateY(100px);
+  }
+  100% {
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+.feature-card:hover {
+  background: var(--black-gradient);
+  box-shadow: var(--card-shadow);
+}
+
+.feedback-container .feedback-card:last-child {
+  margin-right: 0px;
+}
+
+.feedback-card{
+  border: #6d6d6d;
+}
+
+.feedback-card:hover {
+  background: var(--black-gradient);
+}
+
+.green__gradient {
+  background: linear-gradient(180deg, rgba(226, 255, 235, 0) 0%, #1b6a35 100%);
+  filter: blur(123px);
+}
+
+.pink__gradient {
+  background: linear-gradient(90deg, #f4c4f3 0%, #fc67fa 100%);
+  filter: blur(900px);
+}
+
+.white__gradient {
+  background: rgba(255, 255, 255, 0.6);
+  filter: blur(750px);
+}
+
+.glow-border {
+  width: 100%;
+  display: inline-block;
+  padding: 10px;
+  font-size: 20px;
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-image: linear-gradient(to right, #eafcf0, #d1f7df, #b7efc8, #97e7a8, #6edb82, #2ebb4f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glow-animation 2.5s infinite alternate;
+}
+
+@keyframes glow-animation {
+  0% {
+  border-color: #97e7a8;
+  box-shadow: 0 0 6px #97e7a8;
+  }
+  100% {
+  border-color: #2ebb4f;
+  box-shadow: 0 0 10px #2ebb4f;
+  }
+}
+
+/* Floating, translucent navbar used site-wide */
+.floating-nav {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(6px) saturate(110%);
+  -webkit-backdrop-filter: blur(6px) saturate(110%);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12), 0 0 6px rgba(46,187,79,0.04);
+  z-index: 60;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+@media (max-width: 640px) {
+  .floating-nav { top: 8px; width: calc(100% - 20px); padding: 8px 12px; }
+}
+
+/* When the nav contains the mobile menu, make sure dropdown sits below it */
+.floating-nav .sidebar { top: 64px; }
+
+/* Nav pill outline and CTA */
+.floating-nav {
+  /* thin, crisp green border like the reference */
+  border: 1px solid rgba(31,195,79,0.95);
+  /* subtle inner/outer green halo to make the border feel luminous */
+  box-shadow: 0 4px 18px rgba(0,0,0,0.22), 0 0 10px rgba(31,195,79,0.06), inset 0 0 6px rgba(31,195,79,0.03);
+}
+
+.floating-nav li a {
+  padding: 6px 6px;
+  display: inline-block;
+}
+
+.nav-cta {
+  background: linear-gradient(180deg, #39e066, #1fc34f);
+  color: #08210f;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(31,195,79,0.12);
+  border: 1px solid rgba(31,195,79,0.12);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.nav-cta:hover { transform: translateY(-2px); transition: transform 120ms ease; }
+
+/* Animated active pill under nav items */
+.nav-item { position: relative; z-index: 2; }
+.nav-active-pill {
+  position: absolute;
+  height: 34px;
+  border-radius: 9999px;
+  /* layered glassy surface: subtle top highlight, green core */
+  background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(46,187,79,0.14) 48%, rgba(23,120,50,0.06) 100%);
+  border: 1px solid rgba(255,255,255,0.06);
+  /* inset shadows create a 3D puck-like depth */
+  box-shadow: 0 10px 20px rgba(16,40,22,0.06), 0 2px 6px rgba(0,0,0,0.06), inset 0 -6px 12px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.04);
+  backdrop-filter: blur(8px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
+  will-change: left, width, transform, box-shadow;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  width: 0px;
+  transition: transform 180ms cubic-bezier(.2,.9,.2,1), width 180ms cubic-bezier(.2,.9,.2,1), left 180ms cubic-bezier(.2,.9,.2,1), box-shadow 200ms ease, background 200ms ease, border-color 200ms ease;
+  pointer-events: none;
+}
+
+/* stronger glossy highlight on top */
+.nav-active-pill::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 6px;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0.08));
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+/* soft shadow/reflection below to add 3D separation */
+.nav-active-pill::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0));
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ambient halo for better contrast on varied backgrounds (JS can size this if needed) */
+.nav-active-halo {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 34px;
+  border-radius: 9999px;
+  pointer-events: none;
+  width: 0;
+  transition: width 180ms ease, left 180ms ease, opacity 180ms ease;
+  box-shadow: 0 12px 30px rgba(31,195,79,0.08);
+}
+
+/* JS will set inline left/width on #nav-active-pill to align with active item */
+
+/* Hero video play overlay button */
+.video-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #57e27a, #1fc34f);
+  box-shadow: 0 8px 22px rgba(31,195,79,0.18), inset 0 1px 0 rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #06210d;
+  font-weight: 700;
+}
+.video-play-btn:focus {
+  outline: 3px solid rgba(46,187,79,0.18);
+  outline-offset: 4px;
+}
+.video-play-btn:hover { transform: translateY(-2px); transition: transform 120ms ease; }
+.video-play-icon { width: 20px; height: 20px; fill: #04210b; }
+
+/* Smoothly animate object-position when responsive breakpoints change */
+.object-top,
+.object-center {
+  transition: object-position 220ms ease-in-out;
+}
+
+/* Hide native scrollbars where we use horizontal scrollers (e.g. nav) */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none; /* Firefox */
+  background: transparent !important; /* ensure no track background shows */
+}
+.no-scrollbar::-webkit-scrollbar { display: none; height: 0; }
+
+/* Ensure the nav scroller itself doesn't paint a background track */
+.floating-nav ul { background: transparent; }
